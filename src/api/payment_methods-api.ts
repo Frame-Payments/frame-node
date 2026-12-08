@@ -126,11 +126,13 @@ export class PaymentMethodsAPI {
     return resp.data;
   }
 
+  /** @deprecated Prefer `bankLinks.create` after a bank-link session. Removed at v2. */
   async connectPlaid(params: ConnectPlaidParams, opts?: RequestOptions): Promise<PaymentMethod> {
     const resp = await this.client.post('/v1/payment_methods/connect_plaid', params, maybePublishableKey(opts));
     return resp.data;
   }
 
+  /** @deprecated Prefer `bankLinks.create` after a bank-link session. Removed at v2. */
   async connectPlaidBankAccount(params: ConnectPlaidParams, opts?: RequestOptions): Promise<PaymentMethod> {
     return this.connectPlaid(params, opts);
   }

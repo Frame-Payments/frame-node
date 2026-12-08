@@ -149,3 +149,34 @@ test('electPayoutMethod → POST /v1/accounts/{id}/elect_payout_method', async (
   const result = await accounts.electPayoutMethod('acct_123', 'pm_123');
   expect(result).toEqual(mockAccount);
 });
+
+test('createBankLinkSession → GET /v1/accounts/{id}/bank_link_session', async () => {
+  const session = {
+    session_token: 'session-token',
+    connector_id: 'connector-1',
+    expires_at: 1721010605,
+    connection_id: null,
+  };
+  nock(baseUrl).get('/v1/accounts/acct_123/bank_link_session').reply(200, session);
+
+  const result = await accounts.createBankLinkSession('acct_123');
+  expect(result).toEqual(session);
+  expect(result.connection_id).toBeNull();
+});
+
+test('createBankLinkSession with bank_link → reconnect query', async () => {
+  const session = {
+    session_token: 'session-token',
+    connector_id: 'connector-1',
+    expires_at: 1721010605,
+    connection_id: 'conn_existing',
+  };
+  nock(baseUrl)
+    .get('/v1/accounts/acct_123/bank_link_session')
+    .query({ bank_link: 'bl_123' })
+    .reply(200, session);
+
+  const result = await accounts.createBankLinkSession('acct_123', { bank_link: 'bl_123' });
+  expect(result).toEqual(session);
+  expect(result.connection_id).toBe('conn_existing');
+});

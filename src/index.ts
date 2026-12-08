@@ -6,6 +6,7 @@ import { OnboardingSessionsAPI } from './api/onboarding_sessions-api';
 import { CustomersAPI } from './api/customers-api';
 import { PaymentMethodsAPI } from './api/payment_methods-api';
 import { BankAccountsAPI } from './api/bank_accounts-api';
+import { BankLinksAPI } from './api/bank_links-api';
 import { ChargeIntentsAPI } from './api/charge_intents-api';
 import { RefundsAPI } from './api/refunds-api';
 import { SubscriptionsAPI } from './api/subscriptions-api';
@@ -97,6 +98,13 @@ export type {
   BankAccount as BankAccountResource,
   CreateBankAccountParams,
 } from './types/bank_accounts';
+export type {
+  BankLink,
+  BankLinkStatus,
+  BankLinkSession,
+  CreateBankLinkParams,
+  CreateBankLinkSessionParams,
+} from './types/bank_links';
 export type { Address } from './types/customers';
 export type {
   ApplePayPaymentDataHeader,
@@ -134,6 +142,7 @@ export class FrameSDK {
   public customers: CustomersAPI;
   public paymentMethods: PaymentMethodsAPI;
   public bankAccounts: BankAccountsAPI;
+  public bankLinks: BankLinksAPI;
   public chargeIntents: ChargeIntentsAPI;
   public refunds: RefundsAPI;
   public subscriptions: SubscriptionsAPI;
@@ -189,6 +198,7 @@ export class FrameSDK {
     this.customers = new CustomersAPI(client);
     this.paymentMethods = new PaymentMethodsAPI(client);
     this.bankAccounts = new BankAccountsAPI(client);
+    this.bankLinks = new BankLinksAPI(client);
     this.chargeIntents = new ChargeIntentsAPI(client);
     this.refunds = new RefundsAPI(client);
     this.subscriptions = new SubscriptionsAPI(client);

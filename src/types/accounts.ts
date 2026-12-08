@@ -107,6 +107,9 @@ export interface SearchAccountsParams {
   type?: string;
 }
 
+/** @deprecated Prefer {@link BankLinkSession} from `./bank_links`. Removed at v2. */
 export interface PlaidLinkTokenResponse {
   link_token: string;
 }
+
+export type { BankLinkSession, CreateBankLinkSessionParams } from './bank_links';

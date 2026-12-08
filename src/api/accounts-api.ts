@@ -8,6 +8,10 @@ import type {
   SearchAccountsParams,
   PlaidLinkTokenResponse
 } from '../types/accounts';
+import type {
+  BankLinkSession,
+  CreateBankLinkSessionParams,
+} from '../types/bank_links';
 import type { GeoComplianceStatus } from '../types/geo_compliance';
 import type { PaymentMethodListResponse } from '../types/payment_methods';
 import { paginate } from '../utils/paginator';
@@ -80,6 +84,29 @@ export class AccountsAPI {
     return resp.data;
   }
 
+  /**
+   * Creates a bank-link session for the Quiltt Connector.
+   * Omit `bank_link` to link a new bank. Pass a bank link id to reconnect.
+   *
+   * Do not pass `{ usePublishableKey: true }` — the backend rejects a
+   * publishable key on this endpoint.
+   */
+  async createBankLinkSession(
+    id: string,
+    params?: CreateBankLinkSessionParams,
+    opts?: RequestOptions,
+  ): Promise<BankLinkSession> {
+    const resp = await this.client.get(
+      `/v1/accounts/${id}/bank_link_session`,
+      {
+        ...maybePublishableKey(opts),
+        params: params ?? {},
+      },
+    );
+    return resp.data;
+  }
+
+  /** @deprecated Prefer {@link createBankLinkSession}. Removed at v2. */
   async getPlaidLinkToken(id: string, opts?: RequestOptions): Promise<PlaidLinkTokenResponse> {
     const resp = await this.client.get(`/v1/accounts/${id}/plaid_link_token`, maybePublishableKey(opts));
     return resp.data;

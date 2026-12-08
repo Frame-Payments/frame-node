@@ -46,6 +46,8 @@ export interface PaymentMethod {
   created: number;
   updated?: number;
   status?: PaymentMethodStatus;
+  /** Whether this method can be elected as a payout destination. */
+  payout_eligible?: boolean;
   card?: PaymentCard;
   ach?: BankAccount;
 }
